@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Join a game · IRL Arcade</title>
+<meta name="description" content="Your friend invited you to a real-life phone game.">
+<meta property="og:title" content="Join my game on IRL Arcade"><meta property="og:description" content="Real-life phone games: laser tag, hide and seek, trivia. Free on iPhone.">
+<meta property="og:image" content="https://shahmirnaveed60-wq.github.io/irl-site/icon.png">
+<style>
+:root{--ink:#fff;--bg:#1c1530;--acc:#ff4b3e;--mute:#c9c3db;--card:#2a2145}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:18px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:440px;margin:0 auto;padding:36px 22px 60px;text-align:center}img{width:92px;height:92px;border-radius:21px}
+h1{font-size:32px;line-height:1.1;margin:18px 0 6px}p{color:var(--mute);margin:8px 0}
+.code{font-size:60px;font-weight:800;letter-spacing:12px;padding-left:12px;background:var(--card);border-radius:20px;margin:22px 0;line-height:1.7}
+.b{display:block;width:100%;padding:16px;border-radius:16px;font-size:20px;font-weight:800;text-decoration:none;color:#fff;background:var(--acc);margin:12px 0}
+.b.two{background:var(--card)}.b:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:none}footer{margin-top:36px;font-size:14px}footer a{color:var(--mute)}
+</style></head><body><main>
+<img src="icon.png" alt="IRL Arcade">
+<h1 id="t">Join your friend's game</h1>
+<p id="p">Tell your friend you're here, then follow the steps.</p>
+<div class="code" id="c" hidden></div>
+<div id="ios">
+<a class="b" id="open" href="irlstudio://join">1. I have the app: join now</a>
+<a class="b two" href="https://apps.apple.com/app/id6847934062">2. Get the app (free)</a>
+<p id="after">After installing, come back to this page and tap button 1, or type the code in the app.</p></div>
+<p id="other" hidden>IRL Arcade works on iPhone only for now. Open this link on an iPhone to join.</p>
+<footer><a href="index.html">What is IRL Arcade?</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="support.html">Help</a></footer>
+</main><script>
+var m=/^[A-Za-z]{4}$/.exec(new URLSearchParams(location.search).get("code")||""),c=m&&m[0].toUpperCase();
+if(c){var e=document.getElementById("c");e.hidden=false;e.textContent=c;e.setAttribute("aria-label","Game code "+c.split("").join(" "));document.getElementById("open").href="irlstudio://join?code="+c}
+else{document.getElementById("p").textContent="Ask your friend for the 4-letter code on their screen."}
+if(!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){document.getElementById("ios").hidden=true;document.getElementById("other").hidden=false}
+</script></body></html>
